@@ -1,0 +1,145 @@
+/* =========================================================
+   Quorum — Colors & Type
+   A design system for calm, precise attendance analytics.
+   ========================================================= */
+
+/* ---------- Fonts (Google Fonts substitutions; flagged in README) ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ===== Color — Surfaces (warm-neutral, paper-like) ===== */
+  --canvas:        #F6F4EE;   /* page background, the "paper" */
+  --surface:       #FFFFFF;   /* card / sheet */
+  --surface-sunk:  #EFEBE2;   /* recessed wells, table stripes */
+  --surface-raised:#FBFAF6;   /* hover lifts on canvas */
+
+  /* ===== Color — Ink (foreground) ===== */
+  --ink-1: #14130F;   /* primary text, near-black, slightly warm */
+  --ink-2: #3D3A33;   /* secondary text */
+  --ink-3: #6B6760;   /* tertiary / metadata */
+  --ink-4: #A39E94;   /* disabled, hint text */
+  --ink-5: #D7D2C7;   /* hairline rules */
+
+  /* ===== Color — Brand accents ===== */
+  --amber:      #C8651B;   /* PRESENT / live / primary CTA — burnt amber */
+  --amber-soft: #F4E3CE;   /* amber on canvas tint */
+  --amber-ink:  #5C2C0A;   /* amber text on amber-soft */
+
+  --indigo:      #2E3A8C;   /* SCHEDULED / informational — deep indigo */
+  --indigo-soft: #DDE0F2;
+  --indigo-ink:  #161E4A;
+
+  --moss:      #4F6B3A;    /* full attendance / success */
+  --moss-soft: #DEE6CE;
+  --moss-ink:  #243216;
+
+  --rust:      #A23A2C;    /* missed / absent / danger */
+  --rust-soft: #F0D9D4;
+  --rust-ink:  #4E140C;
+
+  --slate:      #5A6470;   /* neutral status chip */
+  --slate-soft: #DFE2E6;
+  --slate-ink:  #1F252C;
+
+  /* ===== Color — Semantic aliases ===== */
+  --fg-1: var(--ink-1);
+  --fg-2: var(--ink-2);
+  --fg-3: var(--ink-3);
+  --fg-muted: var(--ink-4);
+  --bg: var(--canvas);
+  --bg-card: var(--surface);
+  --bg-sunk: var(--surface-sunk);
+  --rule: var(--ink-5);
+  --accent: var(--amber);
+  --accent-fg: #FFFFFF;
+  --link: var(--indigo);
+
+  /* ===== Type families =====
+     Display is the same family as body, just at heavier weight and tighter tracking.
+     Hero numbers reach for mono so display = data, no contrast-by-serif trope. */
+  --font-display: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body:    'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* ===== Type scale (semantic) ===== */
+  --fs-display:  56px;   /* hero / page-defining number */
+  --fs-h1:       40px;
+  --fs-h2:       28px;
+  --fs-h3:       20px;
+  --fs-body:     15px;
+  --fs-small:    13px;
+  --fs-micro:    11px;   /* labels, eyebrows */
+
+  --lh-tight:  1.05;
+  --lh-snug:   1.25;
+  --lh-body:   1.5;
+
+  /* tracking */
+  --ls-eyebrow: 0.12em;   /* uppercase labels */
+  --ls-tight:   -0.02em;  /* big display numbers */
+
+  /* ===== Spacing (4px base) ===== */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  /* ===== Radii ===== */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+
+  /* ===== Elevation (low + soft, paper-like) ===== */
+  --shadow-1: 0 1px 0 rgba(20,19,15,0.04), 0 1px 2px rgba(20,19,15,0.04);
+  --shadow-2: 0 1px 0 rgba(20,19,15,0.04), 0 6px 18px -6px rgba(20,19,15,0.10);
+  --shadow-3: 0 1px 0 rgba(20,19,15,0.05), 0 18px 40px -12px rgba(20,19,15,0.18);
+  --inset-1:  inset 0 0 0 1px rgba(20,19,15,0.06);
+
+  /* motion */
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+}
+
+/* ---------- Element defaults (semantic) ---------- */
+html, body {
+  background: var(--bg);
+  color: var(--fg-1);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+
+h1, h2, h3 { font-family: var(--font-display); line-height: var(--lh-tight); margin: 0; }
+h1 { font-size: var(--fs-h1); font-weight: 600; letter-spacing: var(--ls-tight); }
+h2 { font-size: var(--fs-h2); font-weight: 600; letter-spacing: var(--ls-tight); }
+h3 { font-size: var(--fs-h3); font-weight: 600; letter-spacing: 0; line-height: var(--lh-snug); }
+
+p { margin: 0 0 var(--sp-4); color: var(--fg-2); }
+small { font-size: var(--fs-small); color: var(--fg-3); }
+code, .mono, .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.eyebrow {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--fg-3);
+  font-weight: 500;
+}
+
+.display {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-display);
+  letter-spacing: var(--ls-tight);
+  line-height: 1;
+  color: var(--ink-1);
+  font-weight: 500;
+}
